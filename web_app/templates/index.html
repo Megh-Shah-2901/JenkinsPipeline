@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Prediction for Iris data using Deployment Server</title>
+    </head>
+
+    <body>
+        <h1>Prediction for Iris data using Deployment Server</h1>
+        <p>To make a prediction, please enter the following details:</p>
+        <form action="/predict" method="post">
+            <label for="sepal_length">Sepal Length:</label>
+            <input type="number" id="sepal_length" name="sepal_length" step="0.1" required><br><br>
+            <label for="sepal_width">Sepal Width: </label>
+            <input type="number" id="sepal_width" name="sepal_width" step="0.1" required><br><br>
+            <label for="petal_length">Petal Length: </label>
+            <input type="number" id="petal_length" name="petal_length" step="0.1" required><br><br>
+            <label for="petal_width">Petal Width: </label>
+            <input type="number" id="petal_width" name="petal_width" step="0.1" required><br><br>
+            <input type="submit" value="Predict">
+        </form>
+
+        <p>
+            {% if prediction_text %}
+                The predicted class is: {{ prediction_text }}
+            {% endif %}
+        </p>
+        {% if predictions %}
+            <h2>Previous Predictions</h2>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Sepal Length</th>
+                <th>Sepal Width</th>
+                <th>Petal Length</th>
+                <th>Petal Width</th>
+                <th>Predicted Class</th>
+            </tr>
+            {% if predictions %}
+                {% for pred in predictions %}
+                    <tr>
+                        <td>{{ pred.id }}</td>
+                        <td>{{ pred.sepal_length }}</td>
+                        <td>{{ pred.sepal_width }}</td>
+                        <td>{{ pred.petal_length }}</td>
+                        <td>{{ pred.petal_width }}</td>
+                        <td>{{ pred.predicted_class }}</td>
+                    </tr>
+                {% endfor %}
+            {% endif %}
+        </table>
+        {% endif %}
+    </body>
+</html>

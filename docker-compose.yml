@@ -1,0 +1,27 @@
+services:
+  db:
+    build:
+      context: ./db_app
+      dockerfile: Dockerfile
+    container_name: db_app
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request, sys; r=urllib.request.urlopen(\"http://127.0.0.1:8001/health\"); sys.exit(0 if r.getcode()==200 else 1)'"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 5s
+
+  web:
+    build:
+      context: ./web_app
+      dockerfile: Dockerfile
+    container_name: web_app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+    restart: unless-stopped

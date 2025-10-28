@@ -1,0 +1,6 @@
+flask>=3.0
+flask_sqlalchemy
+waitress>=2.1
+
+pytest
+pytest-mock
